@@ -207,6 +207,7 @@ function timestampFromHref(href) {
 
 /**
  * Converts a timestamp in the format "<number><optional letter>" to the number of seconds.
+ * A number without a letter is read as seconds, the same way YouTube reads `t=90`.
  *
  * @param {string} timestamp - The timestamp to convert.
  * @return {number | null} - The number of seconds in the timestamp, or null if the timestamp is invalid.
@@ -227,6 +228,11 @@ function timestampInSeconds(timestamp) {
             if (part.includes(unit)) {
                 return total + parseInt(part) * units[unit];
             }
+        }
+
+        // no unit, so it's a number of seconds
+        if (/^\d+$/.test(part)) {
+            return total + parseInt(part);
         }
 
         return total;

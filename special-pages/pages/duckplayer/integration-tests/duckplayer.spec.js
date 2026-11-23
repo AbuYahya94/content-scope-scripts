@@ -23,6 +23,11 @@ test.describe('duckplayer iframe', () => {
         await duckplayer.openWithTimestamp('2h3m1s');
         await duckplayer.videoStartsAtTimestamp('7381');
     });
+    test('loads the iframe src with a timestamp that has no unit', async ({ page }, workerInfo) => {
+        const duckplayer = DuckPlayerPage.create(page, workerInfo);
+        await duckplayer.openWithTimestamp('90');
+        await duckplayer.videoStartsAtTimestamp('90');
+    });
     test('ignores the timestamp when the format is invalid', async ({ page }, workerInfo) => {
         const duckplayer = DuckPlayerPage.create(page, workerInfo);
         await duckplayer.openWithTimestamp('aaaqkw');

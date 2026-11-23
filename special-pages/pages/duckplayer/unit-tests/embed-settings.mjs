@@ -22,6 +22,38 @@ describe('creates embed url', () => {
         const asParams = Object.fromEntries(new URL(actual).searchParams);
         deepEqual(asParams, expected);
     });
+    it('handles timestamp without a unit as seconds', () => {
+        const actual = EmbedSettings.fromHref('duck://player/123?t=90')?.toEmbedUrl();
+        const expected = {
+            iv_load_policy: '1',
+            autoplay: '1',
+            rel: '0',
+            modestbranding: '1',
+            color: 'white',
+            start: '90',
+        };
+        if (!actual) throw new Error('unreachable');
+        const asParams = Object.fromEntries(new URL(actual).searchParams);
+        deepEqual(asParams, expected);
+    });
+    it('handles timestamp with a trailing number without a unit', () => {
+        const actual = EmbedSettings.fromHref('duck://player/123?t=1m30')?.toEmbedUrl();
+        const expected = {
+            iv_load_policy: '1',
+            autoplay: '1',
+            rel: '0',
+            modestbranding: '1',
+            color: 'white',
+            start: '90',
+        };
+        if (!actual) throw new Error('unreachable');
+        const asParams = Object.fromEntries(new URL(actual).searchParams);
+        deepEqual(asParams, expected);
+    });
+    it('keeps the timestamp when opening on YouTube', () => {
+        const actual = EmbedSettings.fromHref('duck://player/123?t=90')?.intoYoutubeUrl(new URL('https://www.youtube.com/watch'));
+        deepEqual(actual, 'https://www.youtube.com/watch?v=123&t=90s');
+    });
     it('handles duck scheme with videoID param', () => {
         const actual = EmbedSettings.fromHref('duck://player?videoID=88YIfKLDdvM&t=1h2m3s')?.toEmbedUrl();
         const expected = {
